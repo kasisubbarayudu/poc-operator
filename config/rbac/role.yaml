@@ -1,0 +1,58 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - api.kashi.com
+  resources:
+  - hinds
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - api.kashi.com
+  resources:
+  - hinds/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - api.kashi.com
+  resources:
+  - hinds/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - app.example.com
+  resources:
+  - myapps
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - app.example.com
+  resources:
+  - myapps/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - app.example.com
+  resources:
+  - myapps/status
+  verbs:
+  - get
+  - patch
+  - update
